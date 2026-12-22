@@ -9,6 +9,9 @@ const catalog = ref(null)
 const pane = ref(null)
 const image = n => withBase('/slides/' + meta.value.number + '/' + n + '.webp')
 const chapter = computed(() => meta.value.chapters.find(c => c.end >= page.value))
+const reference = computed(() => meta.value.references
+  .filter(r => r.page >= chapter.value.start && r.page <= chapter.value.end)
+  .sort((a,b) => Math.abs(a.page-page.value) - Math.abs(b.page-page.value))[0])
 const storageKey = computed(() => 'cs329z:page:' + meta.value.number)
 
 function sync() {
@@ -70,7 +73,7 @@ onUnmounted(() => {
   <main class="reader">
     <header class="toolbar">
       <h1>{{ meta.title }}</h1>
-      <a :href="withBase('/lectures/' + meta.number + '.html')">整讲笔记</a>
+      <ReadingMode :number="meta.number" slides :anchor="reference?.anchor" />
       <div class="pager">
         <button @click="showCatalog" aria-haspopup="dialog">☰ 目录</button>
         <button :disabled="page===1" @click="go(page-1)">上一页</button>
@@ -95,6 +98,9 @@ onUnmounted(() => {
       <aside ref="pane" tabindex="0" aria-label="本页精讲">
         <b>逐页精讲　{{ page }} / {{ meta.pages }}</b>
         <div class="notes" :key="page" aria-live="polite"><slot :name="'p'+page" /></div>
+        <a v-if="reference" :href="withBase('/lectures/' + meta.number + '.html#' + reference.anchor)">
+          查看整讲笔记 · {{ reference.title }}
+        </a>
       </aside>
     </div>
     <dialog class="catalog" ref="catalog" aria-label="课件目录" @click.self="catalog.close()">
