@@ -1,3 +1,6 @@
 import DefaultTheme from 'vitepress/theme'
-import './style.css'
-export default DefaultTheme
+import SlideReader from './SlideReader.vue'
+export default {
+  extends: DefaultTheme,
+  enhanceApp({ app }) { app.component('SlideReader', SlideReader) }
+}

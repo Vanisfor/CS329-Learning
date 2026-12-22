@@ -11,7 +11,7 @@ export default defineConfig({
   themeConfig:{
     nav:[{text:'课程目录',link:'/'},{text:'框架实验',link:'/lectures/05'}],
     socialLinks:[{icon:'github',link:'https://github.com/Vanisfor/CS329-Learning'}],
-    sidebar:[{text:'中文精讲',items:lectures},{text:'逐页讲义',collapsed:true,items:lectures.map(x=>({...x,link:x.link.replace('lectures','slides')}))}],
+    sidebar:[{text:'整讲笔记',items:lectures},{text:'逐页精讲',collapsed:true,items:lectures.map(x=>({...x,link:x.link.replace('lectures','slides')}))}],
     search:{provider:'local'},outline:{label:'本讲导航'},docFooter:{prev:'上一讲',next:'下一讲'}
   }
 })
