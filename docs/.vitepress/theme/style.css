@@ -1,0 +1,7 @@
+.vp-doc img[src*="/slides/"] {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  object-fit: contain;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+}

@@ -7,6 +7,7 @@ const lectures = readdirSync('docs/lectures').sort().map(file => ({
 export default defineConfig({
   lang:'zh-CN', title:'CS329Z 学习笔记', base:'/CS329-Learning/',
   description:'斯坦福 Engineering AI Agents 中文精讲与逐页讲义',
+  markdown:{image:{lazyLoading:true}},
   themeConfig:{
     nav:[{text:'课程目录',link:'/'},{text:'框架实验',link:'/lectures/05'}],
     socialLinks:[{icon:'github',link:'https://github.com/Vanisfor/CS329-Learning'}],
@@ -14,3 +15,4 @@ export default defineConfig({
     search:{provider:'local'},outline:{label:'本讲导航'},docFooter:{prev:'上一讲',next:'下一讲'}
   }
 })
+
