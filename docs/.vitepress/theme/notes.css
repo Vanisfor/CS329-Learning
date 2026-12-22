@@ -1,0 +1,35 @@
+.cycle {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 22px;
+  margin: 20px 0;
+  text-align: center;
+  font-size: 14px;
+}
+.cycle div {
+  position: relative;
+  background: var(--vp-c-brand-soft);
+  padding: 10px 2px;
+  border-radius: 10px;
+}
+.cycle strong { display: block; color: var(--vp-c-brand-1) }
+.cycle div:not(:first-child)::before {
+  content: '→';
+  position: absolute;
+  left: -22px;
+  width: 22px;
+  top: calc(50% - 12px);
+  color: var(--vp-c-brand-1);
+}
+.cycle figcaption {
+  grid-column: 1 / -1;
+  border: 1px dashed var(--vp-c-brand-1);
+  border-top: none;
+  border-radius: 0 0 12px 12px;
+  padding: 6px;
+  color: var(--vp-c-text-2);
+}
+@media(max-width: 510px) {
+  .cycle { gap: 16px; font-size: 12px }
+  .cycle div:not(:first-child)::before { left: -16px; width: 16px }
+}
